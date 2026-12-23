@@ -1,0 +1,192 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const SVG = 'http://www.w3.org/2000/svg';
+
+  /* ---------- Utilidades de DOM ---------- */
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key in node) node[key] = value;
+      else node.setAttribute(key, value);
+    }
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+
+  function icon(name) {
+    const svg = document.createElementNS(SVG, 'svg');
+    const use = document.createElementNS(SVG, 'use');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', `#i-${name}`);
+    svg.append(use);
+    return svg;
+  }
+
+  /* ---------- Tecnologías ---------- */
+  $('skills').append(...TECNOLOGIAS.map(({ grupo, items }) =>
+    el('div', { className: 'stack__row', 'data-reveal': '' },
+      el('h3', {}, grupo),
+      el('ul', { className: 'chips' }, ...items.map(([nombre, ico]) =>
+        el('li', { className: 'chip' },
+          ico.startsWith('#')
+            ? icon(ico.slice(1))
+            : el('img', { src: `assets/icons/${ico}.svg`, alt: '', width: 20, height: 20 }),
+          nombre))))));
+
+  /* ---------- Proyectos ---------- */
+  function projectFooter(p) {
+    if (p.privado) {
+      const nota = p.notaPrivado ? ` (${p.notaPrivado})` : '';
+      return el('p', { className: 'project__private' }, icon('lock'), `Repositorio privado${nota}`);
+    }
+    if (!p.repo) return null;
+    return el('a', { className: 'btn btn--small', href: p.repo, target: '_blank', rel: 'noopener' },
+      'Ver repositorio',
+      el('span', { className: 'sr-only' }, ` de ${p.titulo} (se abre en otra pestaña)`),
+      icon('arrow-up-right'));
+  }
+
+  function projectCard(p) {
+    const glyph = $(`i-${p.icono}`) ? icon(p.icono) : el('span', { 'aria-hidden': 'true' }, p.icono);
+    return el('li', { id: `proyecto-${p.id}`, 'data-reveal': '' },
+      el('article', { className: 'card project' },
+        el('div', { className: 'project__top' },
+          el('span', { className: 'project__icon' }, glyph),
+          el('h3', {}, p.titulo)),
+        p.premio && el('p', { className: 'project__award' }, icon('trophy'), p.premio),
+        el('p', {}, p.descripcion),
+        p.rol && el('p', { className: 'project__role' }, el('strong', {}, 'Rol: '), p.rol),
+        el('ul', { className: 'tags', 'aria-label': 'Tecnologías' }, ...p.tags.map((t) => el('li', {}, t))),
+        projectFooter(p)));
+  }
+
+  const cards = PROYECTOS.map((p) => ({ categorias: p.categorias, node: projectCard(p) }));
+  $('projects').append(...cards.map((c) => c.node));
+
+  const filterButtons = CATEGORIAS.map(({ clave, nombre }) => {
+    const button = el('button', { type: 'button', className: 'filter', 'aria-pressed': String(clave === 'todos') }, nombre);
+    button.dataset.filter = clave;
+    button.addEventListener('click', () => applyFilter(clave));
+    return button;
+  });
+  $('filters').append(...filterButtons);
+
+  function applyFilter(clave) {
+    let visibles = 0;
+    for (const { categorias, node } of cards) {
+      const show = clave === 'todos' || categorias.includes(clave);
+      node.hidden = !show;
+      if (show) visibles++;
+    }
+    filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === clave)));
+    $('filter-status').textContent = `${visibles} ${visibles === 1 ? 'proyecto' : 'proyectos'}`;
+  }
+
+  // Un enlace a una tarjeta oculta por el filtro no tendría destino: se restablece antes de saltar.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#proyecto-"]');
+    if (link && $(link.hash.slice(1))?.hidden) applyFilter('todos');
+  });
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  const revealer = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      e.target.style.setProperty('--delay', `${Math.min(i, 4) * 70}ms`);
+      e.target.classList.add('is-visible');
+      revealer.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((n) => revealer.observe(n));
+
+  /* ---------- Navegación ---------- */
+  const nav = $('nav');
+  const toggle = $('menu-toggle');
+
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  const menuOpen = () => nav.classList.contains('is-open');
+
+  toggle.addEventListener('click', () => setMenu(!menuOpen()));
+  $('menu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen()) { setMenu(false); toggle.focus(); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (menuOpen() && !nav.contains(e.target)) setMenu(false); });
+  nav.addEventListener('focusout', (e) => {
+    if (menuOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+  });
+
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Marca en el menú la sección que cruza el centro de la pantalla.
+  const links = new Map([...$('menu').querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const link = links.get(target.id);
+      if (!link) continue;
+      if (isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('main > section').forEach((s) => spy.observe(s));
+
+  /* ---------- Tema ---------- */
+  const themeButton = $('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function paintThemeControls() {
+    const light = root.dataset.theme === 'light';
+    themeButton.setAttribute('aria-label', light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    themeMeta.content = light ? '#f4f8fb' : '#0d1117';
+  }
+  themeButton.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('tema', root.dataset.theme); } catch (e) { /* sin persistencia */ }
+    paintThemeControls();
+    document.dispatchEvent(new Event('themechange'));
+  });
+  paintThemeControls();
+
+  /* ---------- Copiar correo ---------- */
+  const toast = $('toast');
+  let toastTimer;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+      toast.textContent = '';
+    }, 2400);
+  }
+
+  function selectEmail() {
+    const range = document.createRange();
+    range.selectNodeContents($('email'));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+  }
+
+  $('copy-email').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('email').textContent);
+      notify('¡Copiado!');
+    } catch (e) {
+      // Sin permiso o sin HTTPS: se intenta el método clásico y, si falla, el correo queda seleccionado.
+      selectEmail();
+      if (document.execCommand('copy')) {
+        getSelection().removeAllRanges();
+        notify('¡Copiado!');
+      } else {
+        notify('Correo seleccionado: cópialo con Ctrl+C');
+      }
+    }
+  });
+})();
