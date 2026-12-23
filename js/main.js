@@ -25,41 +25,84 @@
   }
 
   /* ---------- Tecnologías ---------- */
-  $('skills').append(...TECNOLOGIAS.map(({ grupo, items }) =>
-    el('div', { className: 'stack__row', 'data-reveal': '' },
+  function skillGlyph(ico) {
+    return ico.startsWith('#')
+      ? icon(ico.slice(1))
+      : el('img', { src: `assets/icons/${ico}.svg`, alt: '', width: 20, height: 20 });
+  }
+
+  // Solo una etiqueta abierta a la vez en toda la sección.
+  let closeOpenSkill = null;
+
+  function skillRow({ grupo, items }, index) {
+    const detail = el('p', { className: 'stack__detail', id: `uso-${index}`, hidden: true });
+    const chips = items.map(([nombre, ico]) => {
+      const usos = PROYECTOS.filter((p) => p.tags.includes(nombre));
+      if (!usos.length) return el('li', { className: 'chip' }, skillGlyph(ico), nombre);
+
+      const button = el('button', { type: 'button', className: 'chip chip--link', 'aria-expanded': 'false', 'aria-controls': detail.id },
+        skillGlyph(ico), nombre,
+        el('span', { className: 'chip__count', 'aria-hidden': 'true' }, String(usos.length)),
+        el('span', { className: 'sr-only' }, `, usado en ${usos.length} ${usos.length === 1 ? 'proyecto' : 'proyectos'}`));
+      const close = () => {
+        button.setAttribute('aria-expanded', 'false');
+        detail.hidden = true;
+        closeOpenSkill = null;
+      };
+      button.addEventListener('click', () => {
+        const wasOpen = button.getAttribute('aria-expanded') === 'true';
+        closeOpenSkill?.();
+        if (wasOpen) return;
+        const enlaces = usos.flatMap((p, i) => [
+          i === 0 ? '' : i === usos.length - 1 ? ' y ' : ', ',
+          el('a', { href: `#proyecto-${p.id}` }, p.titulo)
+        ]);
+        detail.replaceChildren(el('strong', {}, nombre), ' en ', ...enlaces);
+        detail.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        closeOpenSkill = close;
+      });
+      return el('li', {}, button);
+    });
+    return el('div', { className: 'stack__row', 'data-reveal': '' },
       el('h3', {}, grupo),
-      el('ul', { className: 'chips' }, ...items.map(([nombre, ico]) =>
-        el('li', { className: 'chip' },
-          ico.startsWith('#')
-            ? icon(ico.slice(1))
-            : el('img', { src: `assets/icons/${ico}.svg`, alt: '', width: 20, height: 20 }),
-          nombre))))));
+      el('div', {}, el('ul', { className: 'chips' }, ...chips), detail));
+  }
+  $('skills').append(...TECNOLOGIAS.map(skillRow));
 
   /* ---------- Proyectos ---------- */
+  function projectLink(p, url, texto, clase) {
+    return el('a', { className: `btn btn--small ${clase}`, href: url, target: '_blank', rel: 'noopener' },
+      texto,
+      el('span', { className: 'sr-only' }, ` de ${p.titulo} (se abre en otra pestaña)`),
+      icon('arrow-up-right'));
+  }
+
   function projectFooter(p) {
     if (p.privado) {
       const nota = p.notaPrivado ? ` (${p.notaPrivado})` : '';
       return el('p', { className: 'project__private' }, icon('lock'), `Repositorio privado${nota}`);
     }
-    if (!p.repo) return null;
-    return el('a', { className: 'btn btn--small', href: p.repo, target: '_blank', rel: 'noopener' },
-      'Ver repositorio',
-      el('span', { className: 'sr-only' }, ` de ${p.titulo} (se abre en otra pestaña)`),
-      icon('arrow-up-right'));
+    if (!p.repo && !p.demo) return null;
+    return el('div', { className: 'project__actions' },
+      p.demo && projectLink(p, p.demo, 'Abrir app', 'btn--primary'),
+      p.repo && projectLink(p, p.repo, 'Ver repositorio', ''));
   }
 
   function projectCard(p) {
     const glyph = $(`i-${p.icono}`) ? icon(p.icono) : el('span', { 'aria-hidden': 'true' }, p.icono);
-    return el('li', { id: `proyecto-${p.id}`, 'data-reveal': '' },
+    return el('li', { id: `proyecto-${p.id}`, className: p.imagen ? 'is-wide' : '', 'data-reveal': '' },
       el('article', { className: 'card project' },
-        el('div', { className: 'project__top' },
-          el('span', { className: 'project__icon' }, glyph),
-          el('h3', {}, p.titulo)),
-        p.premio && el('p', { className: 'project__award' }, icon('trophy'), p.premio),
-        el('p', {}, p.descripcion),
-        p.rol && el('p', { className: 'project__role' }, el('strong', {}, 'Rol: '), p.rol),
-        el('ul', { className: 'tags', 'aria-label': 'Tecnologías' }, ...p.tags.map((t) => el('li', {}, t))),
-        projectFooter(p)));
+        el('div', { className: 'project__body' },
+          el('div', { className: 'project__top' },
+            el('span', { className: 'project__icon' }, glyph),
+            el('h3', {}, p.titulo)),
+          p.premio && el('p', { className: 'project__award' }, icon('trophy'), p.premio),
+          el('p', {}, p.descripcion),
+          p.rol && el('p', { className: 'project__role' }, el('strong', {}, 'Rol: '), p.rol),
+          el('ul', { className: 'tags', 'aria-label': 'Tecnologías' }, ...p.tags.map((t) => el('li', {}, t))),
+          projectFooter(p)),
+        p.imagen && el('img', { className: 'project__shot', loading: 'lazy', width: 1200, height: 700, alt: p.imagenAlt || '', src: `assets/img/${p.imagen}` })));
   }
 
   const cards = PROYECTOS.map((p) => ({ categorias: p.categorias, node: projectCard(p) }));
@@ -187,6 +230,33 @@
       } else {
         notify('Correo seleccionado: cópialo con Ctrl+C');
       }
+    }
+  });
+
+  /* ---------- Formulario de contacto (Netlify Forms) ---------- */
+  const form = $('contact-form');
+  const formStatus = $('form-status');
+  const submit = form.querySelector('[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submit.disabled = true;
+    formStatus.className = 'form__status';
+    formStatus.textContent = 'Enviando…';
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      formStatus.textContent = '¡Mensaje enviado! Te responderé por correo.';
+    } catch (err) {
+      formStatus.classList.add('is-error');
+      formStatus.textContent = `No se pudo enviar. Tu mensaje sigue aquí; también puedes escribirme a ${$('email').textContent}.`;
+    } finally {
+      submit.disabled = false;
     }
   });
 })();

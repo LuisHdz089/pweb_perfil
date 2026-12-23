@@ -11,6 +11,12 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Luis Eduardo Hernández Morales | Desarrollador Full Stack">
   <meta property="og:description" content="Proyectos web, móviles, compiladores y bases de datos.">
+  <!-- netlify.toml convierte esta ruta en una URL absoluta al publicar -->
+  <meta property="og:image" content="assets/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luis Eduardo Hernández Morales, Desarrollador Full Stack, junto a una telaraña con una araña roja">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
@@ -62,6 +68,7 @@
       <div class="wrap hero__body">
         <h1 id="hero-title"><span>Luis Eduardo</span> <span>Hernández Morales</span></h1>
         <p class="hero__handle">@LuisHdz089</p>
+        <p class="hero__role">Desarrollador Full Stack y estudiante de Ingeniería en Sistemas Computacionales en el ITVER.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
           <a class="btn btn--ghost" href="#contacto">Contacto</a>
@@ -117,6 +124,7 @@
     <section class="section" id="tecnologias" aria-labelledby="t-tec">
       <div class="wrap">
         <h2 id="t-tec" data-reveal>Tecnologías</h2>
+        <p class="stack__hint" data-reveal>Toca una tecnología con número para ver en qué proyectos la usé.</p>
         <!-- Se genera desde js/data.js -->
         <div class="stack" id="skills"></div>
         <noscript><p>Activa JavaScript para ver la lista de tecnologías.</p></noscript>
@@ -191,14 +199,37 @@
     <section class="section contact" id="contacto" aria-labelledby="t-con">
       <div class="wrap" data-reveal>
         <h2 id="t-con">¿Tienes un proyecto en mente? <span>Hablemos.</span></h2>
-        <div class="contact__links">
-          <a class="btn btn--big" href="https://www.linkedin.com/in/luis-eduardo-hernandez-morales-a01885395/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (se abre en otra pestaña)</span></a>
-          <a class="btn btn--big" href="mailto:hdzluiseduardo089@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-gmail"/></svg>Gmail</a>
-          <a class="btn btn--big" href="https://github.com/LuisHdz089" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
-        </div>
-        <div class="copy">
-          <span class="copy__mail" id="email">hdzluiseduardo089@gmail.com</span>
-          <button class="btn btn--primary" id="copy-email" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar correo</button>
+        <div class="contact__grid">
+          <form class="form" id="contact-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="sitio-web">
+            <input type="hidden" name="form-name" value="contacto">
+            <p hidden><label>No llenes este campo: <input name="sitio-web" tabindex="-1" autocomplete="off"></label></p>
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="f-correo">Correo</label>
+              <input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="150" required>
+            </div>
+            <div class="field field--full">
+              <label for="f-mensaje">Mensaje</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="3000" required></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </form>
+          <div class="contact__direct">
+            <p>También puedes escribirme directamente:</p>
+            <div class="contact__links">
+              <a class="btn btn--big" href="https://www.linkedin.com/in/luis-eduardo-hernandez-morales-a01885395/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              <a class="btn btn--big" href="mailto:hdzluiseduardo089@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-gmail"/></svg>Gmail</a>
+              <a class="btn btn--big" href="https://github.com/LuisHdz089" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+            </div>
+            <div class="copy">
+              <span class="copy__mail" id="email">hdzluiseduardo089@gmail.com</span>
+              <button class="btn btn--primary" id="copy-email" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar correo</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -43,8 +43,8 @@
       const dist = radius * ((r + 1) / RINGS) ** 1.35;
       return { x: center.x + Math.cos(angle) * dist, y: center.y + Math.sin(angle) * dist, dx: 0, dy: 0, vx: 0, vy: 0 };
     }));
-    const rest = small ? 62 : height * 0.27;
-    spider = { rest, length: rest, size: small ? 0.72 : 1.15, x: center.x, y: center.y + rest };
+    const rest = small ? 16 : height * 0.27;
+    spider = { rest, length: rest, size: small ? 0.6 : 1.15, x: center.x, y: center.y + rest };
   }
 
   function resize() {
@@ -92,7 +92,7 @@
 
     // La araña trepa por su hilo cuando el puntero se acerca y vuelve a bajar cuando se aleja.
     const scared = pointer.active && Math.hypot(pointer.x - spider.x, pointer.y - spider.y) < 130;
-    const target = scared ? spider.rest * 0.3 : spider.rest + Math.sin(time * 0.6) * 7;
+    const target = scared ? spider.rest * 0.3 : spider.rest + Math.sin(time * 0.6) * 5;
     spider.length += (target - spider.length) * (1 - Math.exp(-dt * (scared ? 5 : 1.1)));
     const swing = Math.sin(time * 1.1) * 0.05;
     spider.x = center.x + Math.sin(swing) * spider.length;

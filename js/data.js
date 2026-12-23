@@ -11,6 +11,9 @@
  *   premio       (opcional) reconocimiento destacado
  *   rol          (opcional) tu papel en el proyecto
  *   repo         (opcional) URL del repositorio; muestra el botón "Ver repositorio"
+ *   demo         (opcional) URL de la app publicada; muestra el botón "Abrir app"
+ *   imagen       (opcional) captura en assets/img; la tarjeta ocupa todo el ancho
+ *   imagenAlt    descripción de la captura para lectores de pantalla (obligatoria si hay imagen)
  *   privado      (opcional) true muestra el candado en lugar del botón
  *   notaPrivado  (opcional) motivo, por ejemplo "uso interno"
  */
@@ -32,7 +35,23 @@ const PROYECTOS = [
     tags: ['FastAPI', 'PostGIS', 'React', 'Mapbox'],
     premio: '1er Lugar Regional Hackatec 2026',
     rol: 'Enlace técnico entre los equipos de desarrollo y documentación.',
-    repo: 'https://github.com/Wharf-Code-Solutions/HackatecRegional'
+    repo: 'https://github.com/Wharf-Code-Solutions/HackatecRegional',
+    demo: 'https://hackatec-regional.vercel.app/',
+    imagen: 'sigriv.webp',
+    imagenAlt: 'Mapa de Veracruz en SIGRIV con un marcador para ubicar el problema y el botón Generar Reporte'
+  },
+  {
+    id: 'centinela',
+    titulo: 'CENTINELA',
+    icono: 'droplets',
+    descripcion: 'Plataforma de bajo costo para monitorear riesgos de contaminación del agua y derrumbes en escuelas rurales de Puebla (cuenca del Alto Atoyac).',
+    categorias: ['web'],
+    tags: ['React', 'Monitoreo Ambiental', 'Alertas'],
+    premio: 'Etapa nacional de Hackatec 2026',
+    repo: 'https://github.com/Wharf-Code-Solutions/HackatecNacional',
+    demo: 'https://hackatec-nacional.vercel.app/',
+    imagen: 'centinela.webp',
+    imagenAlt: 'Panel de alertas de CENTINELA con el mapa de estaciones y sus últimas lecturas de agua y ladera'
   },
   {
     id: 'sia-becas',
@@ -63,22 +82,12 @@ const PROYECTOS = [
     repo: 'https://github.com/manuelgmztorres/JERCompiler'
   },
   {
-    id: 'centinela',
-    titulo: 'CENTINELA',
-    icono: 'droplets',
-    descripcion: 'Plataforma de bajo costo para monitorear riesgos de contaminación del agua y derrumbes en escuelas rurales de Puebla (cuenca del Alto Atoyac).',
-    categorias: ['web'],
-    tags: ['React', 'Monitoreo Ambiental', 'Alertas'],
-    premio: 'Etapa nacional de Hackatec 2026',
-    repo: 'https://github.com/Wharf-Code-Solutions/HackatecNacional'
-  },
-  {
     id: 'proyectonomina',
     titulo: 'ProyectoNomina',
     icono: 'banknote',
     descripcion: 'Backend corporativo de nómina con procedimientos almacenados y auditoría automatizada.',
     categorias: ['bd'],
-    tags: ['SQL', 'Stored Procedures', 'Triggers'],
+    tags: ['SQL', 'MySQL', 'Stored Procedures', 'Triggers'],
     repo: 'https://github.com/LuisHdz089/ProyectoNomina'
   },
   {
@@ -116,6 +125,7 @@ const PROYECTOS = [
  * Cada tecnología es [nombre, ícono]. El ícono puede ser:
  *   'python'      archivo a color: assets/icons/python.svg
  *   '#database'   símbolo monocromático de index.html (id="i-database")
+ * Si el nombre coincide con un tag de PROYECTOS, la etiqueta muestra en cuántos proyectos se usó y los enlaza.
  */
 const TECNOLOGIAS = [
   {

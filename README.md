@@ -24,9 +24,15 @@ Los proyectos están en el arreglo `PROYECTOS` de [`js/data.js`](js/data.js). Co
 
 Si el repositorio es privado, usa `privado: true` en lugar de `repo`. Los campos opcionales (`premio`, `rol`, `notaPrivado`) se explican al inicio del archivo. Las tecnologías se editan en el mismo archivo, en `TECNOLOGIAS`.
 
-## Publicar en GitHub Pages
+Con `demo` aparece el botón "Abrir app". Con `imagen` e `imagenAlt` se muestra una captura guardada en `assets/img`.
 
-En el repositorio: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
+## Publicar en Netlify
+
+Conecta el repositorio en Netlify y elige la rama `main`. El resto de la configuración está en `netlify.toml`.
+
+Para recibir los mensajes del formulario de contacto, activa la detección de formularios en la sección **Forms** del proyecto y vuelve a publicar. Ahí mismo puedes configurar los avisos por correo.
+
+El sitio también funciona en GitHub Pages, excepto el formulario, que depende de Netlify.
 
 ## Estructura
 
@@ -35,7 +41,7 @@ En el repositorio: **Settings → Pages → Deploy from a branch**, rama `main`,
 | `index.html` | Textos, secciones e íconos monocromáticos |
 | `css/styles.css` | Estilos; los colores de cada tema están al inicio |
 | `js/data.js` | Proyectos y tecnologías |
-| `js/main.js` | Filtros, menú, tema, animaciones y copiar correo |
+| `js/main.js` | Filtros, menú, tema, animaciones y contacto |
 | `js/web.js` | Telaraña y araña animadas del hero |
 
 ## Créditos

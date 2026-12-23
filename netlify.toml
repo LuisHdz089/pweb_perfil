@@ -1,0 +1,4 @@
+[build]
+  publish = "."
+  # Las redes sociales exigen una URL absoluta para la imagen de vista previa.
+  command = '''sed -i "s|content=\"assets/|content=\"$URL/assets/|" index.html'''

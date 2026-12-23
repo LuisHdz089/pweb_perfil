@@ -270,7 +270,13 @@ main:focus { outline: none; }
   font-size: clamp(1.15rem, 1rem + .7vw, 1.5rem);
   font-weight: 550;
 }
-.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.hero__role {
+  max-width: 34rem;
+  margin-top: .85rem;
+  font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem);
+  line-height: 1.5;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .social { display: flex; gap: .35rem; margin: 1.25rem 0 0 -.65rem; }
 .social .icon { width: 1.5rem; height: 1.5rem; }
 
@@ -313,6 +319,7 @@ main:focus { outline: none; }
 .award p { color: var(--muted); }
 
 /* ---------- Tecnologías ---------- */
+.section .stack__hint { margin: -1.5rem 0 1.75rem; color: var(--muted); }
 .stack__row {
   display: grid;
   gap: 1rem 2rem;
@@ -333,6 +340,11 @@ main:focus { outline: none; }
   font-size: .9375rem;
   font-weight: 500;
 }
+.chip--link { border-color: var(--control-line); transition: border-color .2s; }
+.chip--link:hover, .chip--link[aria-expanded="true"] { border-color: var(--accent); }
+.chip__count { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stack__detail { margin-top: 1rem; color: var(--muted); }
+.stack__detail strong { color: var(--text); }
 .chip img { display: block; width: 20px; height: 20px; object-fit: contain; }
 .chip .icon { width: 20px; height: 20px; }
 
@@ -354,7 +366,16 @@ main:focus { outline: none; }
 .filter:hover { color: var(--text); border-color: var(--accent); }
 .filter[aria-pressed="true"] { background: var(--btn-bg); border-color: transparent; color: var(--btn-text); }
 
-.project { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.project { display: grid; gap: 1.5rem; }
+.project__body { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.project__shot {
+  display: block;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
 .project__top { display: flex; align-items: center; gap: .9rem; }
 .project__icon {
   display: grid;
@@ -387,7 +408,7 @@ main:focus { outline: none; }
   font-size: .8125rem;
   font-weight: 550;
 }
-.project .btn { margin-top: .5rem; }
+.project__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
 .project .project__private {
   display: flex;
   align-items: center;
@@ -431,7 +452,28 @@ main:focus { outline: none; }
 /* ---------- Contacto ---------- */
 .contact h2 { font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4rem); font-weight: 800; letter-spacing: -.035em; }
 .contact h2 span { display: block; color: var(--accent); }
-.contact__links { display: grid; gap: .85rem; }
+.contact__grid { display: grid; gap: 3rem 4rem; }
+.contact__links { display: grid; gap: .85rem; margin-top: 1rem; }
+.contact__direct > p { color: var(--muted); }
+.form { display: grid; gap: 1.25rem; align-content: start; }
+.field { display: grid; gap: .45rem; }
+.field label { font-size: .9375rem; font-weight: 600; }
+.field input, .field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: .7rem .95rem;
+  border: 1px solid var(--control-line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.field textarea { min-height: 9rem; resize: vertical; }
+.form .btn { justify-self: start; }
+.form .btn:disabled { opacity: .6; cursor: progress; }
+.form__status { font-weight: 550; }
+.form__status:empty { display: none; }
+.form__status.is-error { color: var(--accent); }
 .copy { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; margin-top: 1.75rem; }
 .copy__mail { font-size: 1.0625rem; font-weight: 550; overflow-wrap: anywhere; }
 
@@ -471,10 +513,14 @@ main:focus { outline: none; }
   .awards { grid-template-columns: 1fr 1fr; }
   .projects { grid-template-columns: 1fr 1fr; }
   .interests { grid-template-columns: repeat(3, 1fr); }
-  .contact__links { grid-template-columns: repeat(3, 1fr); }
+  .projects .is-wide { grid-column: 1 / -1; }
+  .is-wide .project { grid-template-columns: 1fr 1.15fr; gap: 2rem; }
+  .form { grid-template-columns: 1fr 1fr; }
+  .field--full, .form .btn, .form__status { grid-column: 1 / -1; }
 }
 @media (min-width: 58rem) {
   .split { grid-template-columns: 17rem 1fr; }
+  .contact__grid { grid-template-columns: 1.5fr 1fr; }
   .stack__row { grid-template-columns: 17rem 1fr; }
   .stack__row { column-gap: 4rem; }
 }
