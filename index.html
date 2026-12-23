@@ -6,7 +6,7 @@
   <title>Luis Eduardo Hernández Morales | Desarrollador Full Stack</title>
   <meta name="description" content="Portafolio de Luis Eduardo Hernández Morales, estudiante de Ingeniería en Sistemas Computacionales en el ITVER: proyectos web, móviles, compiladores y bases de datos.">
   <meta name="author" content="Luis Eduardo Hernández Morales">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#0b0e1a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Luis Eduardo Hernández Morales | Desarrollador Full Stack">
@@ -22,7 +22,7 @@
     } catch (e) { /* almacenamiento no disponible: se queda el tema oscuro */ }
   </script>
   <script src="js/data.js" defer></script>
-  <script src="js/network.js" defer></script>
+  <script src="js/web.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
 
   <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <canvas class="hero__net" id="network" aria-hidden="true"></canvas>
+      <canvas class="hero__web" id="web" aria-hidden="true"></canvas>
       <svg class="wave" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 320"><use href="#wave"/></svg>
       <div class="wrap hero__body">
         <h1 id="hero-title"><span>Luis Eduardo</span> <span>Hernández Morales</span></h1>
@@ -90,6 +90,7 @@
         <ul class="awards">
           <li data-reveal>
             <article class="card award">
+              <svg class="award__web" aria-hidden="true"><use href="#web-corner"/></svg>
               <svg class="icon award__icon" aria-hidden="true"><use href="#i-trophy"/></svg>
               <div>
                 <h3><span aria-hidden="true">🥇</span> 1er Lugar Regional</h3>
@@ -100,6 +101,7 @@
           </li>
           <li data-reveal>
             <article class="card award">
+              <svg class="award__web" aria-hidden="true"><use href="#web-corner"/></svg>
               <svg class="icon award__icon" aria-hidden="true"><use href="#i-trophy"/></svg>
               <div>
                 <h3><span aria-hidden="true">🥇</span> 1er Lugar Local</h3>
@@ -209,23 +211,28 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Gráficos compartidos: la onda (hero y footer) y los íconos monocromáticos -->
+  <!-- Gráficos compartidos: la onda (hero y footer), la telaraña de esquina y los íconos monocromáticos -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="wave-fill" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#0b1d3a"/>
-        <stop offset=".38" stop-color="#0e4a7a"/>
-        <stop offset=".76" stop-color="#0891b2"/>
-        <stop offset="1" stop-color="#22d3ee"/>
+      <linearGradient id="wave-red" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#6d0a16"/>
+        <stop offset=".5" stop-color="#b51422"/>
+        <stop offset="1" stop-color="#ee2f3d"/>
+      </linearGradient>
+      <linearGradient id="wave-blue" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#14255f"/>
+        <stop offset=".5" stop-color="#1f3fa8"/>
+        <stop offset="1" stop-color="#3563ea"/>
       </linearGradient>
     </defs>
     <symbol id="wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
-      <g fill="url(#wave-fill)">
-        <path opacity=".32" d="M0 0H1440V262C1290 330 1130 322 960 276S620 214 440 268 130 326 0 282Z"/>
-        <path opacity=".5" d="M0 0H1440V214C1310 276 1150 300 970 256S650 172 470 226 150 296 0 242Z"/>
-        <path d="M0 0H1440V178C1320 226 1170 262 990 218S680 134 500 184 170 258 0 196Z"/>
+      <g>
+        <path fill="url(#wave-blue)" opacity=".5" d="M0 0H1440V262C1290 330 1130 322 960 276S620 214 440 268 130 326 0 282Z"/>
+        <path fill="url(#wave-blue)" d="M0 0H1440V214C1310 276 1150 300 970 256S650 172 470 226 150 296 0 242Z"/>
+        <path fill="url(#wave-red)" d="M0 0H1440V178C1320 226 1170 262 990 218S680 134 500 184 170 258 0 196Z"/>
       </g>
     </symbol>
+    <symbol id="web-corner" viewBox="0 0 120 120"><path fill="none" stroke="currentColor" stroke-width="1" d="M120 0L120.0 118.0M120 0L83.5 112.2M120 0L49.0 94.2M120 0L23.3 67.7M120 0L7.2 34.5M120 0L2.0 0.0M120.0 22.0Q117.0 18.7 113.2 20.9Q111.3 16.8 106.8 17.6Q106.4 13.1 102.0 12.6Q103.0 8.3 99.0 6.4Q101.3 2.8 98.0 0.0M120.0 42.0Q114.3 35.7 107.0 39.9Q103.3 32.0 94.7 33.5Q94.0 25.1 85.6 24.1Q87.5 15.8 79.8 12.3Q84.3 5.3 78.0 0.0M120.0 64.0Q111.4 54.4 100.2 60.9Q94.6 48.8 81.5 51.1Q80.4 38.2 67.6 36.7Q70.5 24.1 58.8 18.7Q65.6 8.1 56.0 0.0M120.0 88.0Q108.2 74.7 92.8 83.7Q85.1 67.1 67.0 70.3Q65.6 52.6 47.9 50.5Q52.0 33.2 35.8 25.7Q45.2 11.2 32.0 0.0M120.0 112.0Q104.9 95.1 85.4 106.5Q75.5 85.4 52.6 89.4Q50.7 66.9 28.3 64.2Q33.4 42.2 12.9 32.7Q24.7 14.2 8.0 0.0"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
     <symbol id="i-banknote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol>
     <symbol id="i-book-open-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></symbol>

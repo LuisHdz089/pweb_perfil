@@ -36,7 +36,7 @@ En el repositorio: **Settings → Pages → Deploy from a branch**, rama `main`,
 | `css/styles.css` | Estilos; los colores de cada tema están al inicio |
 | `js/data.js` | Proyectos y tecnologías |
 | `js/main.js` | Filtros, menú, tema, animaciones y copiar correo |
-| `js/network.js` | Fondo animado del hero |
+| `js/web.js` | Telaraña y araña animadas del hero |
 
 ## Créditos
 

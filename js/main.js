@@ -144,7 +144,7 @@
   function paintThemeControls() {
     const light = root.dataset.theme === 'light';
     themeButton.setAttribute('aria-label', light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
-    themeMeta.content = light ? '#f4f8fb' : '#0d1117';
+    themeMeta.content = light ? '#f6f7fc' : '#0b0e1a';
   }
   themeButton.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';

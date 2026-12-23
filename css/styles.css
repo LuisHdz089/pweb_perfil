@@ -7,43 +7,43 @@
 
 /* ---------- Temas ---------- */
 :root {
-  --navy: #0b1d3a;
-  --blue: #0e4a7a;
-  --teal: #0891b2;
-  --cyan: #22d3ee;
+  --red: #e0202f;
+  --blue: #2c55d4;
+  --blue-deep: #14255f;
 
-  --bg: #0d1117;
-  --surface: #141c28;
-  --surface-2: #1b2636;
-  --text: #e8eff6;
-  --muted: #a6b7c9;
-  --accent: var(--cyan);
-  --line: rgba(150, 200, 235, .15);
-  --control-line: rgba(150, 200, 235, .42);
-  --btn-bg: var(--cyan);
-  --btn-bg-hover: #67e3f5;
-  --btn-text: #06182c;
-  --nav-bg: rgba(13, 17, 23, .72);
-  --glow: 0 14px 34px -14px rgba(34, 211, 238, .38);
-  --net: 34, 211, 238;
+  --bg: #0b0e1a;
+  --surface: #13182a;
+  --surface-2: #1d2540;
+  --text: #eef1fa;
+  --muted: #aab4d0;
+  --accent: #ff6167;
+  --line: rgba(150, 170, 235, .17);
+  --control-line: rgba(150, 170, 235, .45);
+  --btn-bg: #d21a2a;
+  --btn-bg-hover: #b51422;
+  --btn-text: #ffffff;
+  --nav-bg: rgba(11, 14, 26, .74);
+  --glow: 0 14px 34px -14px rgba(224, 32, 47, .55);
+  --web: 172, 190, 255;
+  --spider: #ff4a52;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f4f8fb;
+  --bg: #f6f7fc;
   --surface: #ffffff;
-  --surface-2: #e6f0f6;
-  --text: #0b1d3a;
-  --muted: #45596f;
-  --accent: #0b6782;
-  --line: rgba(14, 74, 122, .18);
-  --control-line: rgba(14, 74, 122, .6);
-  --btn-bg: var(--blue);
-  --btn-bg-hover: #0b3a61;
-  --btn-text: #ffffff;
-  --nav-bg: rgba(244, 248, 251, .8);
-  --glow: 0 14px 34px -14px rgba(8, 145, 178, .5);
-  --net: 14, 74, 122;
+  --surface-2: #e7ebf8;
+  --text: #101a3f;
+  --muted: #4a5578;
+  --accent: #b8111f;
+  --line: rgba(28, 52, 140, .17);
+  --control-line: rgba(28, 52, 140, .58);
+  --btn-bg: #c41525;
+  --btn-bg-hover: #a00f1c;
+  --nav-bg: rgba(246, 247, 252, .82);
+  --glow: 0 14px 34px -14px rgba(196, 21, 37, .45);
+  --web: 32, 58, 158;
+  --spider: #b8111f;
   color-scheme: light;
 }
 
@@ -91,7 +91,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 main:focus { outline: none; }
 [hidden] { display: none !important; }
-::selection { background: var(--teal); color: #fff; }
+::selection { background: var(--btn-bg); color: #fff; }
 
 .wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
 .icon { width: 1.25em; height: 1.25em; flex: none; display: block; }
@@ -238,7 +238,7 @@ main:focus { outline: none; }
   isolation: isolate;
   overflow: hidden;
 }
-.hero__net {
+.hero__web {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -285,8 +285,8 @@ main:focus { outline: none; }
 }
 .card:hover {
   transform: translateY(-5px);
-  border-color: var(--teal);
-  box-shadow: 0 0 0 1px var(--teal), var(--glow);
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red), var(--glow);
 }
 
 /* ---------- Sobre mí ---------- */
@@ -296,7 +296,18 @@ main:focus { outline: none; }
 
 /* ---------- Logros ---------- */
 .awards, .interests, .projects { display: grid; gap: 1.25rem; }
-.award { display: flex; align-items: flex-start; gap: 1.35rem; }
+.award { position: relative; isolation: isolate; display: flex; align-items: flex-start; gap: 1.35rem; overflow: hidden; }
+.award__web {
+  z-index: -1;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8.5rem;
+  height: 8.5rem;
+  color: rgb(var(--web));
+  opacity: .3;
+  pointer-events: none;
+}
 .award__icon { width: 3.25rem; height: 3.25rem; color: var(--accent); }
 .award h3 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); margin-bottom: .5rem; }
 .award p { color: var(--muted); }
@@ -352,8 +363,8 @@ main:focus { outline: none; }
   width: 2.9rem;
   height: 2.9rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--navy), var(--blue));
-  color: var(--cyan);
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  color: #fff;
   font-size: 1.25rem;
 }
 .project h3 { font-size: 1.375rem; }
@@ -408,7 +419,7 @@ main:focus { outline: none; }
   bottom: .05rem;
   left: calc(.475rem - 1px);
   width: 2px;
-  background: linear-gradient(var(--teal), var(--blue));
+  background: linear-gradient(var(--red), var(--blue));
 }
 .timeline p { color: var(--muted); }
 .timeline .timeline__org { margin: .25rem 0 .5rem; color: var(--accent); font-weight: 550; }
@@ -484,5 +495,5 @@ main:focus { outline: none; }
 }
 @media print {
   .js [data-reveal] { opacity: 1; transform: none; }
-  .nav, .toast, .hero__net { display: none; }
+  .nav, .toast, .hero__web { display: none; }
 }
