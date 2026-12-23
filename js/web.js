@@ -1,4 +1,4 @@
-/* Fondo del hero: una telaraña elástica que vibra con el puntero y una araña que cuelga de ella. */
+/* Fondo del hero: una telaraña elástica que vibra con el puntero y un héroe en pixel art que cuelga de ella. */
 (() => {
   const canvas = document.getElementById('web');
   const ctx = canvas && canvas.getContext('2d');
@@ -16,22 +16,105 @@
   // Irregularidad fija, para que la tela se vea tejida a mano y no cambie al redimensionar.
   const jitter = Array.from({ length: SPOKES }, (_, i) => Math.sin(i * 12.9898) * 0.07);
 
+  /*
+   * Pixel art original: cuelga de cabeza y programa en su laptop.
+   * Cada fila es la mitad izquierda; la derecha es su reflejo. Cada letra es un color de PALETTE.
+   */
+  const PALETTE = {
+    k: '#0a0d1f', r: '#e0202f', d: '#9c1220', b: '#2f5be0', n: '#1c3687',
+    w: '#ffffff', g: '#c3cbe6', s: '#c3cbe6', t: '#7d88ab'
+  };
+  const SPRITE = [
+    '..............k.',
+    '............kkrk',
+    '...........krrrr',
+    '.........kkrrrrr',
+    '........krrrrrrd',
+    '.......krrrrrrdk',
+    '.....kkbrrrrrkk.',
+    '....kbbbrrrrk...',
+    '...kbbbbrrdk....',
+    '..kbbbbbrdk.....',
+    '.kbbbbbbdk......',
+    'kbbbbbbbkk......',
+    'knbbbbbbbbk.....',
+    '.knbbbbbbbbkk...',
+    '..knbbbbbbbbbk..',
+    '...knnbbbbbbbbk.',
+    '....knnbbbbbbbbk',
+    '.....kknbbbbbbbb',
+    '.......knnbbbbbb',
+    '........knnbbbbb',
+    '.......ktttttttt',
+    '.....kkktsssssss',
+    '...kkrbbbsssssss',
+    '..krrrbbbsssssss',
+    '.krrrrbbbsssssss',
+    'krrrrrrbtsssssss',
+    'krrrrrrrtsssssss',
+    'krrrrrrrrrtttttt',
+    '.krrrrrrrrrrrrbb',
+    '..kkkddddddbbbbb',
+    '.....kkdddbbnnnr',
+    '.......kbbnrrrrr',
+    '......kbbnrrrrrr',
+    '.....kbbnrrrrrrr',
+    '....knbndrrrrrrr',
+    '....kbbnrrkkkkrr',
+    '...knbbdrkwwwwkr',
+    '...knbndkwwwwwkr',
+    '...knbndkwwwwwkr',
+    '...knbbdkggggkkr',
+    '...knbbdkkggkkrr',
+    '...knbbndrrrrrrr',
+    '...knnbbddrrrrrr',
+    '....knbbnddrrrrr',
+    '....knnbbndddrrr',
+    '.....knnbbbndddd',
+    '.....knnnbbbbnnn',
+    '......knnnbbbbbb',
+    '.......kknnnbbbb',
+    '.........knnnnnn',
+    '..........kkknnn',
+    '.............kkk'
+  ];
+
+  function paintSprite(blinking) {
+    const image = document.createElement('canvas');
+    const half = SPRITE[0].length;
+    image.width = half * 2;
+    image.height = SPRITE.length;
+    const c = image.getContext('2d');
+    const dot = (color, x, y) => { c.fillStyle = color; c.fillRect(x, y, 1, 1); };
+    SPRITE.forEach((row, y) => [...row].forEach((key, x) => {
+      if (key === '.') return;
+      let color = PALETTE[key];
+      // Al parpadear, los ojos quedan como una línea.
+      if (blinking && 'wg'.includes(key)) color = y === 38 ? PALETTE.k : PALETTE.r;
+      dot(color, x, y);
+      dot(color, half * 2 - 1 - x, y);
+    }));
+    // "</>" en la tapa de la laptop: se lee igual de cabeza.
+    [[13, 16, 18], [12, 16, 19], [12, 15, 19], [13, 15, 18]].forEach((xs, i) => xs.forEach((x) => dot(PALETTE.k, x, 22 + i)));
+    return image;
+  }
+  const sprite = paintSprite(false);
+  const spriteBlink = paintSprite(true);
+
+  const hero = canvas.parentElement;
   let width = 0;
   let height = 0;
   let center = { x: 0, y: 0 };
   let nodes = [];        // nodes[anillo][hilo]
-  let spider = { rest: 0, length: 0, size: 1, x: 0, y: 0 };
+  let hanger = { rest: 0, length: 0, scale: 1, x: 0, y: 0 };
   let webColor = '';
-  let spiderColor = '';
   let frame = 0;
   let last = 0;
   let time = 0;
   let onScreen = true;
 
   function readColors() {
-    const css = getComputedStyle(document.documentElement);
-    webColor = css.getPropertyValue('--web').trim();
-    spiderColor = css.getPropertyValue('--spider').trim();
+    webColor = getComputedStyle(document.documentElement).getPropertyValue('--web').trim();
   }
 
   function build() {
@@ -43,8 +126,14 @@
       const dist = radius * ((r + 1) / RINGS) ** 1.35;
       return { x: center.x + Math.cos(angle) * dist, y: center.y + Math.sin(angle) * dist, dx: 0, dy: 0, vx: 0, vy: 0 };
     }));
-    const rest = small ? 16 : height * 0.27;
-    spider = { rest, length: rest, size: small ? 0.6 : 1.15, x: center.x, y: center.y + rest };
+    const scale = small ? 1.5 : height < 700 ? 2 : 3;
+    let rest = height * 0.2;
+    if (small) {
+      // En pantallas chicas cuelga a la altura de los íconos sociales, donde no hay texto.
+      const row = hero.querySelector('.social').getBoundingClientRect();
+      rest = row.top - canvas.getBoundingClientRect().top - center.y;
+    }
+    hanger = { rest, length: rest, scale, x: center.x, y: center.y + rest };
   }
 
   function resize() {
@@ -90,13 +179,14 @@
     }
     for (const ring of nodes) for (const n of ring) { n.dx += n.vx * dt; n.dy += n.vy * dt; }
 
-    // La araña trepa por su hilo cuando el puntero se acerca y vuelve a bajar cuando se aleja.
-    const scared = pointer.active && Math.hypot(pointer.x - spider.x, pointer.y - spider.y) < 130;
-    const target = scared ? spider.rest * 0.3 : spider.rest + Math.sin(time * 0.6) * 5;
-    spider.length += (target - spider.length) * (1 - Math.exp(-dt * (scared ? 5 : 1.1)));
-    const swing = Math.sin(time * 1.1) * 0.05;
-    spider.x = center.x + Math.sin(swing) * spider.length;
-    spider.y = center.y + Math.cos(swing) * spider.length;
+    // El héroe trepa por su hilo cuando el puntero se acerca y vuelve a bajar cuando se aleja.
+    const middle = hanger.y + (SPRITE.length * hanger.scale) / 2;
+    const near = pointer.active && Math.hypot(pointer.x - hanger.x, pointer.y - middle) < 120;
+    const target = near ? hanger.rest * 0.35 : hanger.rest + Math.sin(time * 0.6) * 6;
+    hanger.length += (target - hanger.length) * (1 - Math.exp(-dt * (near ? 5 : 1.1)));
+    const swing = Math.sin(time * 1.1) * 0.045;
+    hanger.x = center.x + Math.sin(swing) * hanger.length;
+    hanger.y = center.y + Math.cos(swing) * hanger.length;
   }
 
   function drawWeb() {
@@ -137,47 +227,27 @@
     ctx.fill();
   }
 
-  // Patas de un lado: [rodilla x, y, punta x, y]; el otro lado es su reflejo.
-  const LEGS = [[11, -15, 9, -30], [17, -9, 23, -21], [17, 6, 24, 17], [11, 12, 12, 29]];
-
-  function drawSpider() {
+  function drawHanger() {
+    const { scale } = hanger;
+    // Posición entera: los píxeles del dibujo se mantienen nítidos.
+    const x = Math.round(hanger.x);
+    const y = Math.round(hanger.y);
     ctx.strokeStyle = `rgba(${webColor}, .75)`;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(center.x, center.y);
-    ctx.lineTo(spider.x, spider.y);
+    ctx.lineTo(x, y + scale);
     ctx.stroke();
 
-    ctx.save();
-    ctx.translate(spider.x, spider.y);
-    ctx.rotate(Math.atan2(center.x - spider.x, spider.y - center.y));
-    ctx.scale(spider.size, spider.size);
-    ctx.translate(0, 12);
-    ctx.fillStyle = ctx.strokeStyle = spiderColor;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.beginPath();
-    LEGS.forEach(([kx, ky, tx, ty], i) => {
-      const twitch = Math.sin(time * 2.2 + i * 1.7) * 1.3;
-      for (const side of [-1, 1]) {
-        ctx.moveTo(side * 3, 3 + i);
-        ctx.lineTo(side * kx, ky + twitch);
-        ctx.lineTo(side * tx, ty + twitch);
-      }
-    });
-    ctx.stroke();
-    // Cuelga cabeza abajo: abdomen arriba, cabeza abajo.
-    ctx.beginPath();
-    ctx.ellipse(0, -5, 6.5, 9, 0, 0, Math.PI * 2);
-    ctx.ellipse(0, 7, 4.6, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    const blink = time % 4.6 > 4.45;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(blink ? spriteBlink : sprite, x - (sprite.width * scale) / 2, y, sprite.width * scale, sprite.height * scale);
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
     drawWeb();
-    drawSpider();
+    drawHanger();
   }
 
   function tick(now) {
@@ -202,7 +272,6 @@
     }
   }
 
-  const hero = canvas.parentElement;
   hero.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     const box = canvas.getBoundingClientRect();
@@ -215,6 +284,7 @@
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('themechange', () => { readColors(); draw(); });
   reduced.addEventListener('change', sync);
+  document.fonts.ready.then(resize); // la fuente mueve los íconos sociales
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(canvas);
 

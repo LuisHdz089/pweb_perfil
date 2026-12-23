@@ -42,7 +42,7 @@ El sitio también funciona en GitHub Pages, excepto el formulario, que depende d
 | `css/styles.css` | Estilos; los colores de cada tema están al inicio |
 | `js/data.js` | Proyectos y tecnologías |
 | `js/main.js` | Filtros, menú, tema, animaciones y contacto |
-| `js/web.js` | Telaraña y araña animadas del hero |
+| `js/web.js` | Telaraña y héroe en pixel art del hero |
 
 ## Créditos
 

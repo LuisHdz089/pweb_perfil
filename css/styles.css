@@ -25,7 +25,6 @@
   --nav-bg: rgba(11, 14, 26, .74);
   --glow: 0 14px 34px -14px rgba(224, 32, 47, .55);
   --web: 172, 190, 255;
-  --spider: #ff4a52;
   color-scheme: dark;
 }
 
@@ -43,7 +42,6 @@
   --nav-bg: rgba(246, 247, 252, .82);
   --glow: 0 14px 34px -14px rgba(196, 21, 37, .45);
   --web: 32, 58, 158;
-  --spider: #b8111f;
   color-scheme: light;
 }
 
