@@ -134,10 +134,10 @@ const TECNOLOGIAS = [
     ]
   },
   {
-    grupo: 'Bases de Datos y Geoespacial',
+    grupo: 'Bases de Datos',
     items: [
-      ['PostgreSQL', 'postgresql'], ['PostGIS', '#map-pinned'], ['MySQL', '#mysql'],
-      ['SQLite', 'sqlite'], ['Firebase', 'firebase'], ['Mapbox', '#mapbox']
+      ['PostgreSQL', 'postgresql'], ['MySQL', '#mysql'], ['SQL Server', 'sqlserver'],
+      ['SQLite', 'sqlite'], ['Firebase', 'firebase']
     ]
   },
   {
