@@ -148,16 +148,30 @@ const TECNOLOGIAS = [
     ]
   },
   {
+    grupo: 'Editores y Notebooks',
+    items: [
+      ['VS Code', 'vscode'], ['IntelliJ IDEA', 'intellij'], ['PyCharm', 'pycharm'], ['Zed', '#zed'],
+      ['Jupyter', 'jupyter'], ['Google Colab', '#googlecolab']
+    ]
+  },
+  {
+    grupo: 'Gestores de Bases de Datos',
+    items: [
+      ['Navicat', '#table-2'], ['DataGrip', 'datagrip'], ['DBeaver', 'dbeaver'],
+      ['pgAdmin', 'postgresql'], ['MySQL Workbench', '#mysql']
+    ]
+  },
+  {
     grupo: 'Herramientas',
     items: [
-      ['Git', 'git'], ['GitHub', '#github'], ['IntelliJ IDEA', 'intellij'], ['VS Code', 'vscode'],
-      ['Navicat', '#table-2'], ['Zed', '#zed'], ['Netlify', '#netlify']
+      ['Git', 'git'], ['GitHub', '#github'], ['Postman', 'postman'], ['npm', '#npm'], ['XAMPP', '#xampp'],
+      ['Netlify', '#netlify'], ['Jira', 'jira'], ['Slack', 'slack']
     ]
   },
   {
     grupo: 'Desarrollo con IA',
     items: [
-      ['Claude', '#claude'], ['Antigravity', '#orbit'], ['Codex', '#openai']
+      ['Claude', '#claude'], ['Antigravity', '#orbit'], ['Codex', '#openai'], ['Stitch', '#pen-tool']
     ]
   },
   {
