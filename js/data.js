@@ -150,7 +150,14 @@ const TECNOLOGIAS = [
     grupo: 'Herramientas',
     items: [
       ['Git', 'git'], ['GitHub', '#github'], ['IntelliJ IDEA', 'intellij'], ['VS Code', 'vscode'],
-      ['Navicat', '#table-2'], ['Zed', '#zed'], ['Antigravity', '#orbit']
+      ['Navicat', '#table-2'], ['Zed', '#zed'], ['Antigravity', '#orbit'], ['Netlify', '#netlify'],
+      ['Desarrollo con IA', '#bot']
+    ]
+  },
+  {
+    grupo: 'Habilidades personales',
+    items: [
+      ['Trabajo en equipo', '#users'], ['Enseñanza y mentoría', '#graduation-cap'], ['Documentación técnica', '#file-text']
     ]
   }
 ];
