@@ -122,7 +122,8 @@ const TECNOLOGIAS = [
     grupo: 'Lenguajes',
     items: [
       ['Python', 'python'], ['Java', 'java'], ['C', 'c'], ['C++', 'cplusplus'], ['SQL', '#database'],
-      ['JavaScript', 'javascript'], ['TypeScript', 'typescript'], ['Kotlin', 'kotlin'], ['Dart', 'dart']
+      ['JavaScript', 'javascript'], ['TypeScript', 'typescript'], ['Kotlin', 'kotlin'], ['Dart', 'dart'],
+      ['PHP', 'php'], ['HTML', 'html'], ['CSS', 'css']
     ]
   },
   {
