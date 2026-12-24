@@ -1,6 +1,6 @@
 /*
  * Fondo del hero en pixel art: un héroe programa en su laptop, sentado en la cornisa
- * de un edificio con las piernas colgando y la ciudad detrás.
+ * de un edificio balanceando las piernas, con la ciudad detrás.
  * Se dibuja en baja resolución y CSS lo amplía sin suavizar. Las capas se mueven a distinta
  * velocidad con el puntero para dar profundidad. El tema oscuro es un atardecer; el claro, de día.
  */
@@ -43,65 +43,42 @@
     }
   };
 
-  /* Personaje: un carácter por píxel. */
+  /* Personaje: un carácter por píxel. Las piernas se dibujan aparte para poder balancearlas. */
   const HERO_COLORS = {
     k: '#0a0d1f', r: '#d8232f', d: '#8f1320', b: '#2c55d4', n: '#1b2f78',
     w: '#ffffff', o: '#ff7a55', l: '#9fe6ff', m: '#c9d1ea', t: '#7c86ab', u: '#f4f8ff'
   };
   const HERO = [
-    '.......................kkkkkk..............',
-    '.....................kkrddrrrk.............',
-    '....................kldrrrrrrdk............',
-    '...................klrrrrrddrrdk...........',
-    '...................klrdrrdrrrrdk...........',
-    '..................klrrrdrrrdrrddk..........',
-    '..................klrkkdrrrrdrddk..........',
-    '..................klkwwkrrdrdrddk..........',
-    '.kkk..............kkwwwwkrrrrrddk..........',
-    'kmmmk.............kkwwwkkrrrrdddk..........',
-    'kmmlk.............kkkwwkrdrdrrddk..........',
-    '.kmlmk............klkkkrrdrrrrdk...........',
-    '.kmmlk.............klrrdrrdrrrdkkkk........',
-    '.kmmlk.............klddrrrrrdrkdrrrkk......',
-    '..kmumk.............klrrrrddrkrrrdrrdk.....',
-    '..kmmlk..............kkddrrrkrrdkkkrrk.....',
-    '..kmmlk................kkkkkddrkrrrkddk....',
-    '...kmlmk..................kdrrkrrddrkrk....',
-    '...kmmlk..................klrdkrdrrrknnk...',
-    '...kmmuk.................kkrrrkrrrdrkbnk...',
-    '....kmlmk...............kdkrdrkrrrrdkbnk...',
-    '....kmllk...............kdkrrrkrrdrdkbnk...',
-    '....kmmlk..............kdddkrrkdrrrrkbbnk..',
-    '.....kmlmk.kkkkkkkkkkkkkdddkrdkrrrrrkbbnk..',
-    '.....kkkkkkdddkkkkkkkrrdkkkkkkkrdrdrkbbnk..',
-    '.....kmmmkddddkmmmmkrrrrrdrrdrrrdrrrkbbbk..',
-    '.....kttttkdddkttttkkkkddrrrrrdrrdrkrbbbnk.',
-    '......kkkkkkkkkkkkkkddrrrrrrddrrrrrkkkkbnk.',
-    '............knnnkkkkkkkkkddrrrrrrddkbbbkbk.',
-    '...........knnnkbbbbbbbbbkkkkkkkkkkbbbbbknk',
-    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbkk',
-    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
-    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
-    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
-    '..........knnnkbbbbbnnnnnnnnnnnnnnnnnnnnnkk',
-    '..........knnnkbbbbbnnnnnnnnnnnnnnnnnnnnnk.',
-    '..........knnnkbbbbnnkkkkkkkkkknnnnnnnnkk..',
-    '..........knnnkbbbbnnk.........kkkkkkkkk...',
-    '.........kodddkbbbbnnk.....................',
-    '.........kodddkbbbbnnk.....................',
-    '.........kodddkrdrrrk......................',
-    '........koddddkrrrdrk......................',
-    '........koddddkrrrrdk......................',
-    '........koddddkrrdrdk......................',
-    '........kodddkkdrrrrk......................',
-    '...kkkkkdddddkkrrrrrk......................',
-    '..kodddddddddkkrdrdrk......................',
-    '..koddddddddk.kodrrrk......................',
-    '...kodddddkkkkkrrdrrk......................',
-    '....kkkkdkrrddrrrrrk.......................',
-    '........kkdrrrrrrddk.......................',
-    '.........korrrddrrrk.......................',
-    '..........kkkkkkkkk........................'
+    '.......................kkkkkk.............',
+    '.....................kkrddrrrk............',
+    '....................kldrrrrrrdk...........',
+    '...................klrrrrrddrrdk..........',
+    '...................klrdrrdrrrrdk..........',
+    '..................klrrrdrrrdrrddk.........',
+    '..................klrkkdrrrrdrddk.........',
+    '..................klkwwkrrdrdrddk.........',
+    '.kkk..............kkwwwwkrrrrrddk.........',
+    'kmmmk.............kkwwwkkrrrrdddk.........',
+    'kmmlk.............kkkwwkrdrdrrddk.........',
+    '.kmlmk............klkkkrrdrrrrdk..........',
+    '.kmmlk.............klrrdrrdrrrdkkkk.......',
+    '.kmmlk.............klddrrrrrdrkdrrrkk.....',
+    '..kmumk.............klrrrrddrkrrrdrrdk....',
+    '..kmmlk..............kkddrrrkrrdkkkrrk....',
+    '..kmmlk................kkkkkddrkrrrkddk...',
+    '...kmlmk..................kdrrkrrddrkrk...',
+    '...kmmlk..................klrdkrdrrrknnk..',
+    '...kmmuk.................kkrrrkrrrdrkbnk..',
+    '....kmlmk...............kdkrdrkrrrrdkbnk..',
+    '....kmllk...............kdkrrrkrrdrdkbnk..',
+    '....kmmlk..............kdddkrrkdrrrrkbbnk.',
+    '.....kmlmk.kkkkkkkkkkkkkdddkrdkrrrrrkbbnk.',
+    '.....kkkkkkdddkkkkkkkrrdkkkkkkkrdrdrkbbnk.',
+    '.....kmmmkddddkmmmmkrrrrrdrrdrrrdrrrkbbbk.',
+    '.....kttttkdddkttttkkkkddrrrrrdrrdrkrbbbnk',
+    '......kkkkkkkkkkkkkkddrrrrrrddrrrrrkkkkbnk',
+    '....................kkkkkddrrrrrrddkbbbbbk',
+    '.........................kkkkkkkkkk.......'
   ];
   const SEAT_Y = 37;        // fila del dibujo que descansa sobre la cornisa
   const SEAT_X = 23;        // columna donde empieza la cornisa; antes de ella cuelgan las piernas
@@ -135,6 +112,64 @@
   }
   const sprite = paintSprite(false);
   const spriteBlink = paintSprite(true);
+
+  /*
+   * Piernas: un muslo fijo y una pantorrilla con bota que gira en la rodilla.
+   * Medidas en píxeles del dibujo; cada tramo es [x1, y1, x2, y2, radio1, radio2].
+   */
+  const LEG_PAD = 10;       // margen a la izquierda para cuando el pie se adelanta
+  const LEG_STEPS = 16;
+  const LEGS = {
+    near: { knee: [18, 32.7], thigh: [37.5, 32.6, 18, 32.7, 4.3, 3.7], shin: [18, 32.7, 18, 48, 3.2, 2.3], foot: [17.6, 50.4, 11.8, 50.8, 2.1, 1.6], swing: [0, 30] },
+    far: { knee: [15, 31.4], thigh: [34, 32, 15, 31.4, 3.6, 3.1], shin: [15, 31.4, 15, 46.6, 2.7, 2.1], foot: [14.6, 48.8, 9.4, 49.2, 2, 1.5], swing: [4, 32] }
+  };
+  const inCapsule = ([x1, y1, x2, y2, r1, r2], x, y) => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) <= r1 + (r2 - r1) * t;
+  };
+
+  function paintLeg({ knee, thigh, shin, foot }, degrees, near) {
+    const image = makeCanvas(HERO[0].length + LEG_PAD + 4, 60);
+    const c = image.getContext('2d');
+    const cos = Math.cos((degrees * Math.PI) / 180);
+    const sin = Math.sin((degrees * Math.PI) / 180);
+    // Color de un píxel, o nada si queda fuera de la pierna.
+    const colorAt = (px, py) => {
+      const x = px - LEG_PAD + 0.5;
+      const y = py + 0.5;
+      const dx = x - knee[0];
+      const dy = y - knee[1];
+      const u = knee[0] + dx * cos + dy * sin; // se deshace el giro de la pantorrilla
+      const v = knee[1] - dx * sin + dy * cos;
+      if (inCapsule(shin, u, v) || inCapsule(foot, u, v)) {
+        if (v <= 39) return near && u < knee[0] + 1.2 ? 'b' : 'n';
+        const web = (Math.floor(u) + Math.floor(v) * 2) % 7 === 0 || (Math.floor(u) * 2 - Math.floor(v) + 70) % 9 === 0;
+        return near && !web ? 'r' : 'd';
+      }
+      if (y > SEAT_Y) return ''; // el muslo se aplana contra la tabla
+      const hip = near && y > 31 && x > 37 && x < 42.5 && x + y < 77.5;
+      if (hip || inCapsule(thigh, x, y)) return near && y < 34 ? 'b' : 'n';
+      return '';
+    };
+    for (let y = 0; y < image.height; y++) {
+      for (let x = 0; x < image.width; x++) {
+        let key = colorAt(x, y);
+        if (key) {
+          if ((key === 'r' || key === 'd') && !colorAt(x - 1, y)) key = 'o'; // luz del atardecer
+        } else if (colorAt(x + 1, y) || colorAt(x - 1, y) || colorAt(x, y + 1) || colorAt(x, y - 1)) key = 'k';
+        else continue;
+        c.fillStyle = HERO_COLORS[key];
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+    return image;
+  }
+  const legFrames = Object.fromEntries(Object.entries(LEGS).map(([name, leg]) => [
+    name,
+    Array.from({ length: LEG_STEPS }, (_, i) => paintLeg(leg, leg.swing[0] + ((leg.swing[1] - leg.swing[0]) * i) / (LEG_STEPS - 1), name === 'near'))
+  ]));
 
   let W = 0;               // tamaño de la escena en píxeles "gordos"
   let H = 0;
@@ -315,13 +350,15 @@
     // Cornisa con su soporte de metal
     const [top, front, under] = theme.ledge;
     const lx = x0 - ledgeW;
-    box(front, lx, ledgeY, ledgeW + 5, 7);
-    box(top, lx, ledgeY, ledgeW + 5, 2);
-    box(under, lx, ledgeY + 6, ledgeW + 5, 1);
+    box(top, lx, ledgeY - 3, ledgeW + 5, 6);    // cara de arriba, donde se sienta
+    box(front, lx, ledgeY + 3, ledgeW + 5, 6);
+    box(under, lx, ledgeY + 8, ledgeW + 5, 1);
+    for (let i = 5; i < ledgeW; i += 11) box(under, lx + i, ledgeY + 5, 5, 1); // vetas
+    box(front, lx + 1, ledgeY + 1, HERO[0].length - SEAT_X, 1); // sombra del personaje
     for (let i = 0; i <= ledgeW - 6; i++) {
       const drop = Math.round((i / (ledgeW - 6)) * 20);
-      box(under, lx + 6 + i, ledgeY + 7 + drop, 1, 2);
-      if (i % 9 === 4) box(under, lx + 6 + i, ledgeY + 7, 1, drop);
+      box(under, lx + 6 + i, ledgeY + 9 + drop, 1, 2);
+      if (i % 9 === 4) box(under, lx + 6 + i, ledgeY + 9, 1, drop);
     }
     return image;
   }
@@ -368,6 +405,26 @@
     draw();
   }
 
+  // Las piernas se alternan y el cuerpo se mece apenas, más cuanto más arriba.
+  function drawHero(x, y) {
+    const swing = (1 - Math.cos(time * 2.3)) / 2;
+    const step = (amount) => Math.round(amount * (LEG_STEPS - 1));
+    ctx.drawImage(legFrames.far[step(1 - swing)], x - LEG_PAD, y);
+    ctx.drawImage(legFrames.near[step(swing)], x - LEG_PAD, y);
+
+    const image = time % 5.2 > 5.02 ? spriteBlink : sprite;
+    const sway = Math.sin(time * 2.3) * 1.6;
+    const lean = (row) => Math.round(sway * (1 - row / SEAT_Y));
+    for (let row = 0; row < image.height; row++) {
+      ctx.drawImage(image, 0, row, image.width, 1, x + lean(row), y + row, image.width, 1);
+    }
+    glints.forEach((glint, i) => {
+      if ((time * 1.6 + i * 0.37) % 1 < 0.5) return;
+      ctx.fillStyle = '#5fe0a0';
+      ctx.fillRect(x + glint.x + lean(glint.y), y + glint.y, 1, 1);
+    });
+  }
+
   function draw() {
     if (!layers) return;
     ctx.drawImage(layers.sky, 0, 0);
@@ -388,12 +445,7 @@
     }
     const tx = Math.round(-look.x * 10);
     ctx.drawImage(layers.tower, tx - MARGIN, 0);
-    ctx.drawImage(time % 5.2 > 5.02 ? spriteBlink : sprite, perch.x + tx, perch.y);
-    glints.forEach(({ x, y }, i) => {
-      if ((time * 1.6 + i * 0.37) % 1 < 0.5) return;
-      ctx.fillStyle = '#5fe0a0';
-      ctx.fillRect(perch.x + tx + x, perch.y + y, 1, 1);
-    });
+    drawHero(perch.x + tx, perch.y);
   }
 
   function tick(now) {
