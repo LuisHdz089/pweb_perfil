@@ -42,7 +42,8 @@ El sitio también funciona en GitHub Pages, excepto el formulario, que depende d
 | `css/styles.css` | Estilos; los colores de cada tema están al inicio |
 | `js/data.js` | Proyectos y tecnologías |
 | `js/main.js` | Filtros, menú, tema, animaciones y contacto |
-| `js/scene.js` | Escena en pixel art del hero |
+| `js/scene.js` | Ciudad en pixel art del hero |
+| `js/hero.js` | Personaje animado del hero: llega con su telaraña, se sienta y saca la laptop |
 | `js/pixel-icons.js` | Íconos en pixel art de los proyectos |
 
 ## Créditos

@@ -15,7 +15,7 @@
   <meta property="og:image" content="assets/img/compartir.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Luis Eduardo Hernández Morales, Desarrollador Full Stack, junto a un héroe arácnido en pixel art que programa en su laptop, sentado en la cornisa de un edificio frente a la ciudad al atardecer">
+  <meta property="og:image:alt" content="Luis Eduardo Hernández Morales, Desarrollador Full Stack, junto a un héroe arácnido en pixel art, con mochila, que programa en su laptop, sentado en la cornisa de un edificio frente a la ciudad al atardecer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,6 +29,7 @@
   </script>
   <script src="js/data.js" defer></script>
   <script src="js/pixel-icons.js" defer></script>
+  <script src="js/hero.js" defer></script>
   <script src="js/scene.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -65,6 +66,7 @@
   <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <canvas class="hero__scene" id="scene" aria-hidden="true"></canvas>
+      <canvas class="hero__scene hero__scene--actor" id="actor" aria-hidden="true"></canvas>
       <svg class="wave" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 320"><use href="#wave-edge"/></svg>
       <div class="wrap hero__body">
         <h1 id="hero-title"><span>Luis Eduardo</span> <span>Hernández Morales</span></h1>

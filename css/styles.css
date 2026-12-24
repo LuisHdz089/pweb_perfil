@@ -253,6 +253,11 @@ main:focus { outline: none; }
   z-index: -2;
   background: linear-gradient(to top, transparent 14.5rem, var(--veil) 17rem);
 }
+/* El personaje otra vez, tenue y sobre el velo, para que se vea al pasar detrás del texto. */
+.hero__scene--actor {
+  z-index: -2;
+  opacity: .4;
+}
 .wave {
   position: absolute;
   inset: auto 0 0;
