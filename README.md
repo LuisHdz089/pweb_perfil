@@ -14,7 +14,7 @@ Los proyectos están en el arreglo `PROYECTOS` de [`js/data.js`](js/data.js). Co
 {
   id: 'mi-proyecto',
   titulo: 'Mi proyecto',
-  icono: '🚀',                 // un emoji, o un símbolo de index.html como 'bus'
+  icono: '🚀',                 // un emoji, o un dibujo de js/pixel-icons.js como 'autobus'
   descripcion: 'Qué hace y para quién.',
   categorias: ['web', 'bd'],   // web, movil, compiladores, bd
   tags: ['React', 'PostgreSQL'],
@@ -42,7 +42,8 @@ El sitio también funciona en GitHub Pages, excepto el formulario, que depende d
 | `css/styles.css` | Estilos; los colores de cada tema están al inicio |
 | `js/data.js` | Proyectos y tecnologías |
 | `js/main.js` | Filtros, menú, tema, animaciones y contacto |
-| `js/web.js` | Telaraña y héroe en pixel art del hero |
+| `js/scene.js` | Escena en pixel art del hero |
+| `js/pixel-icons.js` | Íconos en pixel art de los proyectos |
 
 ## Créditos
 

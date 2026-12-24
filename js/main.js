@@ -24,6 +24,17 @@
     return svg;
   }
 
+  function pixelIcon(name) {
+    const canvas = el('canvas', { className: 'pixel', width: 16, height: 16, 'aria-hidden': 'true' });
+    const ctx = canvas.getContext('2d');
+    PIXEL_ICONS[name].forEach((row, y) => [...row].forEach((key, x) => {
+      if (key === '.') return;
+      ctx.fillStyle = PIXEL_COLORS[key];
+      ctx.fillRect(x, y, 1, 1);
+    }));
+    return canvas;
+  }
+
   /* ---------- Tecnologías ---------- */
   function skillGlyph(ico) {
     return ico.startsWith('#')
@@ -90,7 +101,7 @@
   }
 
   function projectCard(p) {
-    const glyph = $(`i-${p.icono}`) ? icon(p.icono) : el('span', { 'aria-hidden': 'true' }, p.icono);
+    const glyph = PIXEL_ICONS[p.icono] ? pixelIcon(p.icono) : el('span', { 'aria-hidden': 'true' }, p.icono);
     return el('li', { id: `proyecto-${p.id}`, className: p.imagen ? 'is-wide' : '', 'data-reveal': '' },
       el('article', { className: 'card project' },
         el('div', { className: 'project__body' },

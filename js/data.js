@@ -4,7 +4,7 @@
  * Para agregar un proyecto, copia un bloque de PROYECTOS y cambia sus datos:
  *   id           texto único, sin espacios ni acentos (sirve para enlazar la tarjeta: #proyecto-<id>)
  *   titulo       nombre del proyecto
- *   icono        nombre de un símbolo de index.html sin el prefijo "i-" (por ejemplo "bus"), o un emoji
+ *   icono        nombre de un dibujo de js/pixel-icons.js (por ejemplo "autobus"), o un emoji
  *   descripcion  una o dos frases
  *   categorias   una o más claves de CATEGORIAS
  *   tags         tecnologías que se muestran como etiquetas
@@ -29,7 +29,7 @@ const PROYECTOS = [
   {
     id: 'sigriv',
     titulo: 'SIGRIV',
-    icono: 'route',
+    icono: 'mapa',
     descripcion: 'Sistema Gestor de Reportes de Infraestructura Vial. Plataforma de mapeo y gestión geoespacial de reportes urbanos.',
     categorias: ['web', 'bd'],
     tags: ['FastAPI', 'PostGIS', 'React', 'Mapbox'],
@@ -43,7 +43,7 @@ const PROYECTOS = [
   {
     id: 'centinela',
     titulo: 'CENTINELA',
-    icono: 'droplets',
+    icono: 'gota',
     descripcion: 'Plataforma de bajo costo para monitorear riesgos de contaminación del agua y derrumbes en escuelas rurales de Puebla (cuenca del Alto Atoyac).',
     categorias: ['web'],
     tags: ['React', 'Monitoreo Ambiental', 'Alertas'],
@@ -56,7 +56,7 @@ const PROYECTOS = [
   {
     id: 'sia-becas',
     titulo: 'SIA-Becas',
-    icono: 'file-check-2',
+    icono: 'birrete',
     descripcion: 'Validación automatizada de documentos de becas con OCR.',
     categorias: ['web', 'bd'],
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'OCR'],
@@ -66,7 +66,7 @@ const PROYECTOS = [
   {
     id: 'heroa',
     titulo: 'Heroa',
-    icono: 'book-open-text',
+    icono: 'libro',
     descripcion: 'Lenguaje de programación pedagógico con sintaxis en español, con gramáticas BNF y análisis léxico/sintáctico, para enseñar POO.',
     categorias: ['compiladores'],
     tags: ['Java', 'JavaCC', 'JJTree', 'BNF'],
@@ -75,7 +75,7 @@ const PROYECTOS = [
   {
     id: 'jercompiler',
     titulo: 'JERCompiler',
-    icono: 'braces',
+    icono: 'terminal',
     descripcion: 'Diseño y construcción de un compilador con análisis léxico, sintáctico y semántico.',
     categorias: ['compiladores'],
     tags: ['Compiladores', 'Lenguajes Formales'],
@@ -84,7 +84,7 @@ const PROYECTOS = [
   {
     id: 'proyectonomina',
     titulo: 'ProyectoNomina',
-    icono: 'banknote',
+    icono: 'nomina',
     descripcion: 'Backend corporativo de nómina con procedimientos almacenados y auditoría automatizada.',
     categorias: ['bd'],
     tags: ['SQL', 'MySQL', 'Stored Procedures', 'Triggers'],
@@ -93,7 +93,7 @@ const PROYECTOS = [
   {
     id: 'agroregister',
     titulo: 'AgroRegister',
-    icono: 'tag',
+    icono: 'vaca',
     descripcion: 'App móvil offline para el control de ganado: inventario con arete SINIIGA, movimientos, vacunas e incidencias, avisos, padrón en Excel y certificado de movilización en PDF. Android, iOS y web.',
     categorias: ['movil', 'web'],
     tags: ['Flutter', 'Dart', 'SQLite', 'Kotlin'],
@@ -102,7 +102,7 @@ const PROYECTOS = [
   {
     id: 'sgcc-vw',
     titulo: 'SGCC VW',
-    icono: 'package',
+    icono: 'caja',
     descripcion: 'Sistema de Gestión y Control de Cajas para Volkswagen Veracruz: escaneo de códigos de barras, lista diaria, reporte PDF e historial.',
     categorias: ['movil'],
     tags: ['Flutter', 'Dart', 'SQLite', 'PDF'],
@@ -112,7 +112,7 @@ const PROYECTOS = [
   {
     id: 'rutas-ulua',
     titulo: 'Rutas Ulúa (UluaTracker)',
-    icono: 'bus',
+    icono: 'autobus',
     descripcion: 'App Android con ubicación en tiempo real y tiempo estimado de llegada de los autobuses urbanos de Veracruz en 69 rutas, avisos de retrasos y alerta de llegada 3 min antes.',
     categorias: ['movil'],
     tags: ['Kotlin', 'Jetpack Compose', 'MapLibre', 'Firebase', 'Python'],
