@@ -1,6 +1,6 @@
 /*
- * Fondo del hero en pixel art: un héroe programa en su laptop, agazapado en la cornisa
- * de un edificio, con la ciudad detrás.
+ * Fondo del hero en pixel art: un héroe programa en su laptop, sentado en la cornisa
+ * de un edificio con las piernas colgando y la ciudad detrás.
  * Se dibuja en baja resolución y CSS lo amplía sin suavizar. Las capas se mueven a distinta
  * velocidad con el puntero para dar profundidad. El tema oscuro es un atardecer; el claro, de día.
  */
@@ -46,63 +46,68 @@
   /* Personaje: un carácter por píxel. */
   const HERO_COLORS = {
     k: '#0a0d1f', r: '#d8232f', d: '#8f1320', b: '#2c55d4', n: '#1b2f78',
-    w: '#ffffff', o: '#ff7a55', c: '#6a8cf2', l: '#9fe6ff',
-    m: '#c9d1ea', t: '#7c86ab', q: '#14204a', e: '#5fe0a0', y: '#ffcf5a', u: '#f4f8ff'
+    w: '#ffffff', o: '#ff7a55', l: '#9fe6ff', m: '#c9d1ea', t: '#7c86ab', u: '#f4f8ff'
   };
   const HERO = [
-    '........................kkkkkk............................',
-    '.......................klrrrrrk...........................',
-    '......................klrrrddrrk..........................',
-    '.....................kldrrdrrrrdk.........................',
-    '....................klrrdrrrdrrdk.........................',
-    '....................kldrdrrrrdrddk........................',
-    '...................klrkkrrrdrdrddk........................',
-    '...................klkwwkdrrrrrddk........................',
-    '..kkk..............kkwwwwkrrrrdddk........................',
-    '.kmmmkkkkk.........kkwwwkkdrdrrddk........................',
-    '.kmmmmmmmmkkk......kkkwwkrdrrrrddk........................',
-    '..kmqqqqmmmmmk.....klkkkdrrdrrrdkk........................',
-    '..kmqeeqqqqqmmk.....klddrrrrrdrdkrkkk................kkk..',
-    '..kmqqqqqqqqmmk.....klrrrrrddrrkrrdrrk..............klrdk.',
-    '...kmqllllqqqmk......klrddrrrrkrddrrrrk.............kdrrk.',
-    '...kmqqqqqqqqmk.......klrrrrrkdrrkkkkddk...........kkrrrk.',
-    '...kmqqyqlllqmk........kkkkkkrrrkrddrkkk.........kkrdrrrk.',
-    '...kmqqqqqqqqmmk...........klrdkrdrrrrrk........klrrrrdrk.',
-    '....kmqeeeqqqqmk..........klrrrkrrrdrrdrk.....kkrrrrddrk..',
-    '....kmqqqqqqqqmkkkkkkkkk...kldrkrrrrdrrrdkk..klrrddrrkk...',
-    '....kmqqyyquqqmkmmmmkdddk..klrrrkrdrdrrrrdrkkdrrdrrrk.....',
-    '.....kmmmqqqqqmkmtmtkddddkkkrrrrdkbbbbbbrdrrrrdrrrkk......',
-    '......kkmmmmqqmmkmtmkdddddkmkkkrrrkkbbbbrrrrdrdrrk........',
-    '........kkkmmmmmktmtmkkddddkkmmkrdrdkkbbrrdrrrrrk.........',
-    '...........kkkmmkmmmmmkddddddkkrrdrrrbkkdrrrrrkk..........',
-    '..............kkkkkkkkkkddddddkdrrdrrrbbkrrdrk............',
-    '.................kcbbbbbkdddddkrrrrrdrbbbkkkk.............',
-    '................kcbbbbbbbkddddkrrrddrrrbbbnk..............',
-    '.................kcbbbbbbbkdddkddrrrrrrbbbnk..............',
-    '.................knbbbbbbbbkkkbkrrrrddrbbbnnk.............',
-    '.................knnbbbbbbbbbbbbkkrdrrrrbbbnk.............',
-    '.................knnnnbbbbbbbbbbbbkkrdrrbbbnk.............',
-    '.................knnnnnnbbbbbbbbbbbbkkdrrbbbnk............',
-    '.................knnnnnknbbbbbbbbbbbbbkkrbbbnk............',
-    '.................kordrrkkdnbbbbbbbbbbbbbkkbbnk............',
-    '.................korrdrknkknnbbbbbbbbbbbbbkbbnk...........',
-    '..................korrrdkddknnbbbbbbbbbbbbbkbnk...........',
-    '..................korddrkdddkknnbbbbbbbbbbbbknk...........',
-    '..................korrrrkdddddknnnbbbbbbbbbbbkk...........',
-    '..................korrrdkdddddkkknnbbbbbbbbbbkk...........',
-    '..................korrdrkkddddk..knnnbbbbbbbbkk...........',
-    '..................kodrrrkkddddk...kknnnbbbbbbk............',
-    '..................kodrrrkkdddddk....knnnbbbbk.............',
-    '..................korrrdk.kodddk.....kknnnbk..............',
-    '...............kkkkrrdrrk.kodddk.......kkkk...............',
-    '..............kordrdrrrkdddddddk..........................',
-    '.............korrdrrrrdkddddddd...........................',
-    '.............kodrrdrrrdkddddddd...........................',
-    '..............kkkkkkkkk...................................'
+    '.......................kkkkkk..............',
+    '.....................kkrddrrrk.............',
+    '....................kldrrrrrrdk............',
+    '...................klrrrrrddrrdk...........',
+    '...................klrdrrdrrrrdk...........',
+    '..................klrrrdrrrdrrddk..........',
+    '..................klrkkdrrrrdrddk..........',
+    '..................klkwwkrrdrdrddk..........',
+    '.kkk..............kkwwwwkrrrrrddk..........',
+    'kmmmk.............kkwwwkkrrrrdddk..........',
+    'kmmlk.............kkkwwkrdrdrrddk..........',
+    '.kmlmk............klkkkrrdrrrrdk...........',
+    '.kmmlk.............klrrdrrdrrrdkkkk........',
+    '.kmmlk.............klddrrrrrdrkdrrrkk......',
+    '..kmumk.............klrrrrddrkrrrdrrdk.....',
+    '..kmmlk..............kkddrrrkrrdkkkrrk.....',
+    '..kmmlk................kkkkkddrkrrrkddk....',
+    '...kmlmk..................kdrrkrrddrkrk....',
+    '...kmmlk..................klrdkrdrrrknnk...',
+    '...kmmuk.................kkrrrkrrrdrkbnk...',
+    '....kmlmk...............kdkrdrkrrrrdkbnk...',
+    '....kmllk...............kdkrrrkrrdrdkbnk...',
+    '....kmmlk..............kdddkrrkdrrrrkbbnk..',
+    '.....kmlmk.kkkkkkkkkkkkkdddkrdkrrrrrkbbnk..',
+    '.....kkkkkkdddkkkkkkkrrdkkkkkkkrdrdrkbbnk..',
+    '.....kmmmkddddkmmmmkrrrrrdrrdrrrdrrrkbbbk..',
+    '.....kttttkdddkttttkkkkddrrrrrdrrdrkrbbbnk.',
+    '......kkkkkkkkkkkkkkddrrrrrrddrrrrrkkkkbnk.',
+    '............knnnkkkkkkkkkddrrrrrrddkbbbkbk.',
+    '...........knnnkbbbbbbbbbkkkkkkkkkkbbbbbknk',
+    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbkk',
+    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
+    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
+    '...........knnkbbbbbbbbbbbbbbbbbbbbbbbbbbbk',
+    '..........knnnkbbbbbnnnnnnnnnnnnnnnnnnnnnkk',
+    '..........knnnkbbbbbnnnnnnnnnnnnnnnnnnnnnk.',
+    '..........knnnkbbbbnnkkkkkkkkkknnnnnnnnkk..',
+    '..........knnnkbbbbnnk.........kkkkkkkkk...',
+    '.........kodddkbbbbnnk.....................',
+    '.........kodddkbbbbnnk.....................',
+    '.........kodddkrdrrrk......................',
+    '........koddddkrrrdrk......................',
+    '........koddddkrrrrdk......................',
+    '........koddddkrrdrdk......................',
+    '........kodddkkdrrrrk......................',
+    '...kkkkkdddddkkrrrrrk......................',
+    '..kodddddddddkkrdrdrk......................',
+    '..koddddddddk.kodrrrk......................',
+    '...kodddddkkkkkrrdrrk......................',
+    '....kkkkdkrrddrrrrrk.......................',
+    '........kkdrrrrrrddk.......................',
+    '.........korrrddrrrk.......................',
+    '..........kkkkkkkkk........................'
   ];
-  // Cursor de la laptop (la letra "u"), que parpadea.
-  const cursorY = HERO.findIndex((row) => row.includes('u'));
-  const cursorX = HERO[cursorY].indexOf('u');
+  const SEAT_Y = 37;        // fila del dibujo que descansa sobre la cornisa
+  const SEAT_X = 23;        // columna donde empieza la cornisa; antes de ella cuelgan las piernas
+  const LEDGE_W = 34;
+  // Destellos de la pantalla (la letra "u"), que cambian de color.
+  const glints = HERO.flatMap((row, y) => (row.includes('u') ? [{ x: row.indexOf('u'), y }] : []));
 
   const makeCanvas = (w, h) => {
     const c = document.createElement('canvas');
@@ -295,7 +300,7 @@
         box(edge, x0 + x - 1, y + 42, 22, 2);
       }
       const ay = y + 46;
-      if (ay + 14 < ledgeY - HERO.length || ay > ledgeY + 30) { // libre alrededor del personaje
+      if (ay + 14 < ledgeY - SEAT_Y || ay > ledgeY + 30) { // libre alrededor del personaje
         box(dark, x0 - 9, ay, 13, 10);
         box(mid, x0 - 9, ay, 12, 9);
         box(light, x0 - 9, ay, 12, 1);
@@ -341,10 +346,10 @@
     if (small) {
       // En pantallas chicas la cornisa queda debajo de los íconos sociales, para no tapar el texto.
       const row = hero.querySelector('.social').getBoundingClientRect();
-      ledgeY = Math.round((row.bottom - box.top) / size) + sprite.height - 6;
+      ledgeY = Math.round((row.bottom - box.top) / size) + SEAT_Y - 6;
       horizon = ledgeY - 14;
     }
-    perch = { x: wallX - sprite.width + 1, y: ledgeY - sprite.height + 1 };
+    perch = { x: wallX - LEDGE_W - SEAT_X, y: ledgeY - SEAT_Y };
 
     flicker = [];
     const rnd = seeded(3);
@@ -359,7 +364,7 @@
       { image: paintCity(47, { top: horizon + 30, spread: 34, widths: [30, 58], colors: theme.near, window: [2, 3, 3, 3], roofs: true, parallax: 8 }), parallax: 8 }
     ];
     layers.sky = paintSky(horizon, Math.round(W * (small ? 0.42 : 0.7)));
-    layers.tower = paintTower(wallX, ledgeY, 52);
+    layers.tower = paintTower(wallX, ledgeY, LEDGE_W);
     draw();
   }
 
@@ -384,10 +389,11 @@
     const tx = Math.round(-look.x * 10);
     ctx.drawImage(layers.tower, tx - MARGIN, 0);
     ctx.drawImage(time % 5.2 > 5.02 ? spriteBlink : sprite, perch.x + tx, perch.y);
-    if (time % 1.1 > 0.6) {
-      ctx.fillStyle = HERO_COLORS.q;
-      ctx.fillRect(perch.x + tx + cursorX, perch.y + cursorY, 1, 1);
-    }
+    glints.forEach(({ x, y }, i) => {
+      if ((time * 1.6 + i * 0.37) % 1 < 0.5) return;
+      ctx.fillStyle = '#5fe0a0';
+      ctx.fillRect(perch.x + tx + x, perch.y + y, 1, 1);
+    });
   }
 
   function tick(now) {
